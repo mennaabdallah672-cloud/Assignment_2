@@ -1,0 +1,47 @@
+# Assignment_2 
+
+## Exercise 1 -> Process Creation using fork()
+
+In this exercise, I used the `fork()` function to create a new child process. The function returns 0 in the child process and a positive value (the child's PID) in the parent process. If the process creation fails, it returns -1.
+
+After calling `fork()`, both the parent and child continue executing the program. Each process prints its PID using `getpid()`. This example shows how a single program can create two processes.
+
+## Exercise 2 -> Starting a Process in the Background
+
+In this exercise, I used `sleep 300 &` to run the sleep command in the background. The `&` symbol allows the terminal to accept other commands while the sleep process is running.
+
+I also used the `jobs` command to display the background jobs running in the current shell.
+
+## Exercise 3 -> Stopping a Process
+
+I used `ps aux | grep sleep` to search for the sleep process and find its PID.
+
+After finding the PID, I used `kill PID` to terminate the process. Then, I used the `ps` command again to check if the process was stopped.
+
+## Exercise 4 -> Pausing and Resuming a Process
+
+In this exercise, I used `kill -STOP PID` to pause the sleep process without terminating it. Then, I used `kill -CONT PID` to resume the process and let it continue running.
+
+After testing, I used `kill PID` to terminate the process.
+
+## Exercise 5 -> Role of the Linker
+
+In this exercise, file1.c contains the definition of the `hello()` function, while file2.c declares the function and calls it inside `main()`.
+
+I used `gcc file1.c file2.c -o output_program` to compile and link both files into one executable.
+
+The linker connects the function call in file2.c with its definition in file1.c. When I ran `./output_program`, the message from the `hello()` function was displayed. This example shows how the linker combines code from different files into one program.
+
+## Exercise 6 -> Role of the Loader
+
+In this exercise, I created a simple program called simple_program.c that prints a message. After compiling it using GCC, I used `ldd simple_program` to display the shared libraries required by the program.
+
+This example helps show how programs depend on shared libraries and how the loader prepares the executable and its required libraries to run.
+
+## What is the job of the Linker?
+
+The linker combines object files and libraries into an executable program. It also resolves references between different files, such as connecting a function call to its definition.
+
+## What is the job of the Loader?
+
+The loader loads the executable into memory, prepares it to run, and makes sure the required shared libraries are available so the program can start executing.
